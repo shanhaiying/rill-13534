@@ -2,14 +2,29 @@
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:1240px;padding:28px 4vw;background:#eef1ed;color:#173a41;font:16px system-ui,sans-serif;font-variant-numeric:tabular-nums}header,nav,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:15px;border-bottom:1px solid #c4d4d1}strong{letter-spacing:4px}h1{font-size:30px;margin:18px 0}small,footer,p{color:#50686b;font-size:14px}button{border:1px solid #c3d3cf;color:inherit;background:white;padding:9px 14px;border-radius:9px;font:inherit;cursor:pointer}button:hover,button:focus-visible{outline:2px solid #079b92}#play{background:#14454b;color:white}input{accent-color:#007a76;vertical-align:middle;width:140px}nav{justify-content:start;gap:8px}.controls{margin:6px 0 16px}canvas{display:block;width:100%;aspect-ratio:2/1;touch-action:pan-y;background:#092c39;border-radius:16px}footer{margin:10px 0 15px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}article{background:white;border-radius:12px;padding:16px}b{font-size:23px;display:block;margin-top:4px}p{line-height:1.75}output{display:inline-block;min-width:58px}
 @media(max-width:780px){body{padding:15px}.grid{grid-template-columns:1fr 1fr;gap:8px}article{padding:10px}b{font-size:18px}h1{font-size:24px}button{font-size:14px;padding:8px}input{width:118px}nav{gap:6px}}
+body{background:#f3f6f5;font-family:'Microsoft YaHei',system-ui,sans-serif;max-width:1196px;padding:20px 3.5vw}
+header{padding-bottom:13px}strong{display:flex;align-items:center;gap:10px;font:700 17px system-ui;letter-spacing:3px}
+h1{font-size:27px;letter-spacing:1px;margin:16px 0}
+.controls{margin-bottom:12px}label{font-size:14px}output{font:600 14px Consolas,monospace;color:#056b6c;min-width:70px}
+canvas{border-radius:12px;box-shadow:0 6px 14px #14283712;cursor:crosshair}
+input{width:clamp(100px,13vw,185px)}button{font-size:14px;padding:9px 16px;border-radius:6px}
+#play{background:#056e70;min-width:86px}button:focus-visible,canvas:focus-visible{outline:3px solid #e48c42}
+nav label{margin-left:auto}footer{margin:14px 0;font-size:13px}footer span{display:flex;align-items:center;gap:7px}
+.scale{display:inline-block;width:112px;height:8px;border-radius:2px;background:linear-gradient(90deg,#0a142b,#0c455b,#099b9c,#ecd978)}
+.grid{gap:0;border-radius:10px;border:1px solid #d6e1e0;background:white;overflow:hidden;margin:14px 0}
+article{border-radius:0;border-left:1px solid #dde5e4;padding:14px 18px;min-width:0}article:first-child{border:none}
+b{font:600 clamp(16px,1.8vw,23px) Consolas,monospace;letter-spacing:-.4px}article:nth-child(3) b{color:#027574}
+p{margin:8px 0}.hint{padding:12px 16px;background:#e2eeeb;color:#21494c;border-left:3px solid #118680}
+@media(max-width:840px){.controls{display:grid;grid-template-columns:1fr 1fr}.controls nav{grid-column:1/-1}.controls label{display:flex;justify-content:space-between;align-items:center}input{width:40%}.grid{grid-template-columns:1fr 1fr}article{padding:12px;border:1px solid #eff2f1}nav label{margin:0}b{font-size:17px}}
+@media(max-width:620px){body{padding:14px}header small{font-size:11px}strong{font-size:14px;letter-spacing:1px;gap:5px}h1{font-size:22px;margin:12px 0}.controls{grid-template-columns:1fr;gap:6px}.controls label{min-height:32px}input{width:47%}button{font-size:13px;padding:9px 11px}.controls button{flex:1}footer{gap:6px;font-size:12px}nav:not(.controls nav){display:grid;grid-template-columns:1fr 1fr}nav label{grid-column:1/-1}article{padding:10px 7px}article small{font-size:12px}b{font-size:clamp(13px,3.9vw,17px)}p{font-size:13px}canvas{border-radius:7px}}
 </style>
-<header><strong>≈　RILL / 澄流</strong><small>流体力学实验　·　二维势流</small></header>
+<header><strong><svg width="36" height="26" viewBox="0 0 36 26"><circle cx="18" cy="13" r="5" fill="#ef9550"/><path d="M0 9Q8 9 12 5T24 5T36 9M0 17Q8 17 12 21T24 21T36 17" stroke="#007a76" stroke-width="2.5" fill="none"/></svg>RILL / 澄流</strong><small>流体力学实验　·　二维势流</small></header>
 <h1>圆柱绕流实验台</h1>
 <div class="controls"><label>半径 a　<input id="a" type="range" min="0.5" max="1.5" step=".1" value="1"> <output id="radius"></output></label><label>来流 U　<input id="u" type="range" min=".5" max="2" step=".1" value="1"> <output id="speed"></output></label>
 <nav><button id="play">暂停</button><button id="reset">重置</button></nav></div>
 <canvas width="1100" height="550" id="tank" tabindex="0" aria-label="圆柱速度场，点按或方向键移动探针"></canvas>
-<footer><span>来流 →　流线与示踪点　<span style="color:#b35010">＋ 探针</span></span><span>每格 1 m　·　固定视窗 12 × 6 m</span></footer>
+<footer><span>相对速率 |V| / U　0 <i class="scale"></i> 2</span><span>来流 →　每格 1 m　·　12 × 6 m</span><span style="color:#a14c12">⊕ 测量探针</span></footer>
 <nav><button id="front">迎流驻点</button><button id="top">柱顶</button><button id="side">上方两倍半径</button><button id="axis">下游两倍半径</button><label><input type="checkbox" id="vectors" style="width:auto"> 速度箭头</label></nav>
 <div class="grid" id="readings"></div>
-<p>点击图中任意位置测量，方向键以 0.1 m 为步长。正 x 向右，正 y 向上。改变参数时保留探针的绝对坐标。灰色圆盘内部不定义流速。示踪点表示流向，动画按屏幕刷新时间推进。<br>假设流动定常、不可压、无黏、无环量。本模型不描述真实黏性尾迹和涡脱落。</p>
+<p class="hint" id="hint"></p><p>点击图中任意位置测量，方向键以 0.1 m 为步长。正 x 向右，正 y 向上。改变参数时保留探针的绝对坐标。灰色圆盘内部不定义流速。示踪点表示流向，动画按屏幕刷新时间推进。<br>假设流动定常、不可压、无黏、无环量。本模型不描述真实黏性尾迹和涡脱落。</p>
 <script src="model.js"></script><script src="ui.js"></script></html>
